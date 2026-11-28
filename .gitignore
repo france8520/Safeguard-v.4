@@ -1,0 +1,19 @@
+# Build output
+dist/
+*.zip
+*.xpi
+
+# Dependencies
+node_modules/
+
+# Browser test profiles (web-ext, Playwright, etc.) — never commit these:
+# they can contain cookies, history and saved logins.
+*-profile/
+firefox-dev-profile/
+.web-ext-artifacts/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Safeguard UI preview</title>
+  <style>
+    body { margin: 0; padding: 16px; background: #8a8a8a; display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+    iframe { border: 0; background: #fff; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); }
+    .popup { width: 320px; height: 520px; }
+    .options { width: 720px; height: 1150px; }
+  </style>
+</head>
+<body>
+  <!-- ?lang=th to preview Thai. Pages get the chrome.* shim from serve.mjs (?harness). -->
+  <iframe class="popup" id="popup"></iframe>
+  <iframe class="options" id="options"></iframe>
+  <script>
+    const lang = new URLSearchParams(location.search).get('lang') || 'en';
+    document.getElementById('popup').src = `/extension/popup/popup.html?harness&lang=${lang}`;
+    document.getElementById('options').src = `/extension/options/options.html?harness&lang=${lang}&welcome=1`;
+  </script>
+</body>
+</html>

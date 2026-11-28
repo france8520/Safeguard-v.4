@@ -1,72 +1,92 @@
-document.addEventListener('DOMContentLoaded', function() {
-    const knobInner = document.getElementById('knob-inner');
-    const knobPointer = document.getElementById('knob-pointer');
-    const currentValueDisplay = document.getElementById('current-value');
+(async () => {
+  'use strict';
+  const ext = globalThis.browser || globalThis.chrome;
+  const S = globalThis.SafeguardSettings;
+  const { t, localize } = globalThis.SafeguardI18n;
+  const $ = (id) => document.getElementById(id);
 
-    let currentAngle = 0;
-    let mouseIsDown = false;
-    let startY = 0;
+  localize();
 
-    // Adjust clamp values for smaller circle
-    function clamp(value, max, min) {
-        return Math.max(min, Math.min(max, value));
+  // Pages where browsers never run extension content scripts.
+  const BLOCKED_HOSTS = ['chromewebstore.google.com', 'chrome.google.com', 'addons.mozilla.org', 'microsoftedge.microsoft.com'];
+
+  let settings = await S.load();
+  const [tab] = await ext.tabs.query({ active: true, currentWindow: true });
+
+  let url = null;
+  try { url = tab && tab.url ? new URL(tab.url) : null; } catch (_) { url = null; }
+  const supported = !!url && /^(https?|file):$/.test(url.protocol) && !BLOCKED_HOSTS.includes(url.hostname);
+  const host = supported ? url.hostname : '';
+
+  let count = 0;
+  let scriptPresent = true;
+
+  async function refreshCount() {
+    if (!tab || !supported) return render();
+    try {
+      const r = await ext.runtime.sendMessage({ type: 'sg:getCount', tabId: tab.id });
+      count = (r && r.count) || 0;
+    } catch (_) { /* background asleep; keep last value */ }
+    render();
+  }
+
+  async function checkScript() {
+    if (!tab || !supported) return;
+    try {
+      const r = await ext.tabs.sendMessage(tab.id, { type: 'sg:ping' }, { frameId: 0 });
+      scriptPresent = !!(r && r.ok);
+    } catch (_) {
+      scriptPresent = false; // tab was open before install, or file:// access is off
     }
+    render();
+  }
 
-    function updateMode(angle) {
-        let currentMode;
+  function render() {
+    const paused = !!host && S.isPaused(settings, host);
 
-        if (angle > 30) { // Reduced angle threshold
-            currentMode = 'Delete';
-        } else if (angle < -30) { // Reduced angle threshold
-            currentMode = 'Disable';
-        } else {
-            currentMode = 'Replace';
-        }
+    $('enabled').checked = settings.enabled;
+    $('site-host').textContent = host || '—';
+    $('site-active').checked = !!host && !paused;
+    $('site-active').disabled = !supported || !settings.enabled;
+    $('strict').checked = settings.level === 'strict';
+    for (const r of document.querySelectorAll('input[name="mode"]')) r.checked = r.value === settings.mode;
 
-        currentValueDisplay.textContent = currentMode;
-
-        chrome.storage.local.set({
-            enabled: currentMode !== 'Disable',
-            mode: currentMode.toLowerCase()
-        });
-
-        chrome.tabs.query({active: true, currentWindow: true}, function(tabs) {
-            chrome.tabs.sendMessage(tabs[0].id, {
-                action: 'filter',
-                mode: currentMode.toLowerCase(),
-                enabled: currentMode !== 'Disable'
-            });
-        });
+    let text;
+    let off = true;
+    if (!supported) text = t('unsupportedPage');
+    else if (!settings.enabled) text = t('statusOff');
+    else if (paused) text = t('statusPaused');
+    else if (!scriptPresent) text = t('reloadHint');
+    else {
+      off = false;
+      text = t('filteredOnPage');
+      $('count').textContent = count.toLocaleString();
     }
+    $('status').classList.toggle('is-off', off);
+    $('status-text').textContent = text;
+  }
 
-    function rotateKnob(angle) {
-        knobInner.style.transform = `rotate(${angle}deg)`;
-        updateMode(angle);
-    }
+  async function update(patch) {
+    settings = await S.save(patch);
+    render();
+    // Give the page a moment to re-filter, then show the new count.
+    setTimeout(refreshCount, 350);
+  }
 
-    knobInner.addEventListener("mousedown", (e) => {
-        startY = e.pageY;
-        mouseIsDown = true;
-    });
+  $('enabled').addEventListener('change', (e) => update({ enabled: e.target.checked }));
+  $('site-active').addEventListener('change', (e) =>
+    update({ pausedSites: S.togglePaused(settings, host, !e.target.checked) }),
+  );
+  $('strict').addEventListener('change', (e) => update({ level: e.target.checked ? 'strict' : 'standard' }));
+  for (const r of document.querySelectorAll('input[name="mode"]')) {
+    r.addEventListener('change', (e) => e.target.checked && update({ mode: e.target.value }));
+  }
+  $('open-options').addEventListener('click', () => {
+    ext.runtime.openOptionsPage();
+    window.close();
+  });
 
-    document.addEventListener("mouseup", () => {
-        mouseIsDown = false;
-    });
-
-    knobInner.addEventListener("mousemove", (e) => {
-        if (mouseIsDown) {
-            const distance = clamp(startY - e.pageY, 60, -60); // Reduced movement range
-            currentAngle = distance * 1.5; // Reduced rotation multiplier
-            rotateKnob(currentAngle);
-        }
-    });
-
-    chrome.storage.local.get(['mode'], function(result) {
-        switch (result.mode) {
-            case 'disable': currentAngle = -45; break; // Reduced angles
-            case 'delete': currentAngle = 45; break;
-            default: currentAngle = 0; break;
-        }
-        rotateKnob(currentAngle);
-    });
-});
+  render();
+  checkScript();
+  refreshCount();
+})();

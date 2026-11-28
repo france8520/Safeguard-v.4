@@ -1,0 +1,94 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safeguard</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="page">
+    <header class="top">
+      <img src="../icons/icon128.png" alt="" width="48" height="48">
+      <h1 data-i18n="optionsTitle">Safeguard settings</h1>
+      <span class="save-state" id="save-state" role="status" aria-live="polite"></span>
+    </header>
+
+    <section class="welcome" id="welcome" hidden>
+      <h2 data-i18n="welcomeTitle">Safeguard is ready</h2>
+      <p data-i18n="welcomeBody"></p>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="sectionGeneral">General</h2>
+
+      <div class="row">
+        <label for="enabled" class="row-title" data-i18n="enabledLabel">Hide profanity</label>
+        <label class="switch"><input type="checkbox" id="enabled"><span></span></label>
+      </div>
+
+      <fieldset class="field">
+        <legend data-i18n="modeLabel">How to hide words</legend>
+        <div class="segmented" role="radiogroup">
+          <label><input type="radio" name="mode" value="mask"><span data-i18n="modeMask">Mask</span></label>
+          <label><input type="radio" name="mode" value="blur"><span data-i18n="modeBlur">Blur</span></label>
+          <label><input type="radio" name="mode" value="remove"><span data-i18n="modeRemove">Remove</span></label>
+        </div>
+      </fieldset>
+
+      <div class="row">
+        <div>
+          <label for="strict" class="row-title" data-i18n="strictLabel">Strict mode</label>
+          <div class="hint" data-i18n="strictHint"></div>
+        </div>
+        <label class="switch"><input type="checkbox" id="strict"><span></span></label>
+      </div>
+
+      <fieldset class="field">
+        <legend data-i18n="languagesLabel">Languages</legend>
+        <div class="checks">
+          <label class="check"><input type="checkbox" name="lang" value="th"> <span data-i18n="langTh">Thai</span></label>
+          <label class="check"><input type="checkbox" name="lang" value="en"> <span data-i18n="langEn">English</span></label>
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="sectionWords">Your words</h2>
+      <div class="field">
+        <label for="custom-words" class="row-title" data-i18n="customWordsLabel">Also hide these words</label>
+        <p class="hint" id="custom-hint" data-i18n="customWordsHint"></p>
+        <textarea id="custom-words" rows="5" spellcheck="false" aria-describedby="custom-hint"></textarea>
+      </div>
+      <div class="field">
+        <label for="allow-words" class="row-title" data-i18n="allowWordsLabel">Never hide these words</label>
+        <p class="hint" id="allow-hint" data-i18n="allowWordsHint"></p>
+        <textarea id="allow-words" rows="4" spellcheck="false" aria-describedby="allow-hint"></textarea>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><label for="paused-sites" data-i18n="sectionSites">Paused websites</label></h2>
+      <p class="hint" id="sites-hint" data-i18n="pausedSitesHint"></p>
+      <textarea id="paused-sites" rows="4" spellcheck="false" aria-describedby="sites-hint"></textarea>
+    </section>
+
+    <section class="card about">
+      <h2 data-i18n="aboutTitle">About</h2>
+      <p data-i18n="aboutBody"></p>
+      <p class="links">
+        <a href="https://github.com/france8520/Safeguard-v.4" target="_blank" rel="noopener" data-i18n="linkSource">Source code</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/france8520/Safeguard-v.4/issues/new" target="_blank" rel="noopener" data-i18n="linkReport">Report a wrong or missing word</a>
+        <span aria-hidden="true">·</span>
+        <span id="version"></span>
+      </p>
+    </section>
+  </main>
+
+  <script src="../shared/settings.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

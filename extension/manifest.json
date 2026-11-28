@@ -1,29 +1,56 @@
 {
-  "manifest_version": 2,
-  "name": "Safeguard",
-  "version": "1.0",
-  "description": "Filters profanity from web pages",
-  "permissions": [
-    "activeTab",
-    "storage",
-    "<all_urls>"
-  ],
-  "background": {
-    "scripts": ["background.js"]
-  },
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "short_name": "Safeguard",
+  "version": "2.0.0",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
+  "minimum_chrome_version": "121",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "content_scripts": [{
-    "matches": ["<all_urls>"],
-    "js": ["content.js"]
-  }],
-  "web_accessible_resources": [
-    "data/profane-words.txt"
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Safeguard",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["shared/settings.js", "background.js"]
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "permissions": ["storage", "activeTab"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "shared/settings.js",
+        "wordlists/en.js",
+        "wordlists/th.js",
+        "content/matcher.js",
+        "content/content.js"
+      ],
+      "css": ["content/content.css"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
   ],
-  "browser_action": {
-    "default_popup": "popup/popup.html"
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{7a1df94d-7182-49ea-b5f4-4aaba642dfb0}",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
   }
 }

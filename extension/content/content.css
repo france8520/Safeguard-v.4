@@ -1,0 +1,7 @@
+/* Blur mode: styles ranges registered by content.js via CSS.highlights.
+   No DOM changes; if text-shadow isn't supported this still shows a grey bar. */
+::highlight(safeguard-blur) {
+  color: transparent;
+  background-color: rgba(128, 128, 128, 0.18);
+  text-shadow: 0 0 7px rgba(110, 110, 110, 0.95);
+}

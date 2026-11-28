@@ -1,27 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
 <head>
-    <link rel="stylesheet" href="popup.css">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safeguard</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-    <div class="row">
-        <div class="header" style="margin-top: 40%;">
-            <img src="../icons/icon.png" class="icon">
-            <h1>Safeguard</h1>
-        </div>
-        <div class="wrapper">
-            <div class="knob">
-                <div class="label label-top">Replace</div>
-                <div class="label label-l">Disable</div>
-                <div class="knob_inner" id="knob-inner">
-                    <div class="knob_inner_pointer" id="knob-pointer"></div>
-                </div>
-                <div class="label label-r">Delete</div>
-            </div>
-            <div class="current-value" id="current-value">Replace</div>
-        </div>
-    </div>
-    <script src="popup.js"></script>
+  <main class="popup">
+    <header class="top">
+      <img src="../icons/icon48.png" alt="" width="28" height="28">
+      <h1>Safeguard</h1>
+      <label class="switch">
+        <input type="checkbox" id="enabled" data-i18n-aria-label="popupToggle">
+        <span></span>
+      </label>
+    </header>
+
+    <section class="status" id="status" aria-live="polite">
+      <div class="count" id="count">0</div>
+      <div class="status-text" id="status-text" data-i18n="filteredOnPage">words hidden on this page</div>
+    </section>
+
+    <section class="row site" id="site-row">
+      <div class="site-info">
+        <div class="site-label" data-i18n="filterThisSite">Filter this site</div>
+        <div class="site-host" id="site-host"></div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="site-active" data-i18n-aria-label="filterThisSite">
+        <span></span>
+      </label>
+    </section>
+
+    <fieldset class="group">
+      <legend data-i18n="modeLabel">How to hide words</legend>
+      <div class="segmented" role="radiogroup">
+        <label><input type="radio" name="mode" value="mask"><span data-i18n="modeMask">Mask</span></label>
+        <label><input type="radio" name="mode" value="blur"><span data-i18n="modeBlur">Blur</span></label>
+        <label><input type="radio" name="mode" value="remove"><span data-i18n="modeRemove">Remove</span></label>
+      </div>
+    </fieldset>
+
+    <section class="row">
+      <div>
+        <div class="row-title" data-i18n="strictLabel">Strict mode</div>
+        <div class="hint" data-i18n="strictHint">Also hide mild words</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="strict" data-i18n-aria-label="strictLabel">
+        <span></span>
+      </label>
+    </section>
+
+    <footer>
+      <button type="button" class="link-button" id="open-options" data-i18n="openOptions">Custom words &amp; settings</button>
+      <p class="footnote" data-i18n="footerFree">Free &amp; open source</p>
+    </footer>
+  </main>
+
+  <script src="../shared/settings.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="popup.js"></script>
 </body>
 </html>

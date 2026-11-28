@@ -1,0 +1,16 @@
+{
+  "name": "safeguard",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Free, open-source, on-device profanity filter for Thai and English. Browser extension (Chrome, Edge, Firefox).",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.js\"",
+    "test:e2e": "node tests/e2e/chromium.mjs && node tests/e2e/firefox.mjs",
+    "test:e2e:real": "node tests/e2e/chromium.mjs --real",
+    "package": "node scripts/package.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
