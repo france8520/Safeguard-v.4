@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>What the fuck is this title</title>
+  <style>body { font: 18px/1.6 system-ui, "Leelawadee UI", sans-serif; max-width: 900px; margin: 24px auto; } .cm { display: inline-block; margin-right: 12px; }</style>
+</head>
+<body>
+  <p id="en">What the fuck is this shit? You absolute motherfucker.</p>
+  <p id="safe">The class assessment in Scunthorpe. Shiitake. Hancock. Room 455. Nigeria.</p>
+  <p id="th">ไอ้สัสเอ้ย แม่งเอ้ย เหี้ยๆ เงี่ยนว่ะ</p>
+  <p id="thsafe">สัดส่วน หีบ สัสดี ผู้เชี่ยวชาญ แกงกะหรี่ แม่งาน กูเกิล ควายกินหญ้า</p>
+  <p id="mild">damn, what the hell, กูไม่สน</p>
+  <textarea id="ta">fuck in a textarea</textarea>
+  <input id="inp" value="fuck in an input">
+  <div id="ce" contenteditable="true">fuck in contenteditable</div>
+  <p id="react"><span id="rtext">clean text</span></p>
+  <div id="list"></div>
+  <div id="host1"></div>
+  <x-late id="late"></x-late>
+  <iframe id="ifr" srcdoc="<p id='x'>iframe says shit</p>" width="300" height="60"></iframe>
+  <script>
+    // React-style: the framework updates the SAME text node in place.
+    setTimeout(() => { document.getElementById('rtext').firstChild.nodeValue = 'react says fuck'; }, 400);
+    // Infinite-scroll style: new comments appended later.
+    setTimeout(() => {
+      const list = document.getElementById('list');
+      for (let i = 0; i < 50; i++) {
+        const d = document.createElement('span');
+        d.className = 'cm';
+        d.textContent = i % 2 ? 'nice post ควาย' : 'this is bullshit ไอ้ควาย';
+        list.appendChild(d);
+      }
+    }, 700);
+    // Shadow DOM attached right away.
+    document.getElementById('host1').attachShadow({ mode: 'open' }).innerHTML = '<span>shadow says shit</span>';
+    // Web component upgraded late: shadow root appears on an already-scanned element.
+    setTimeout(() => customElements.define('x-late', class extends HTMLElement {
+      constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<b>late shadow fuck</b>'; }
+    }), 1000);
+    // Framework re-renders the text again after we masked it.
+    setTimeout(() => { document.getElementById('rtext').firstChild.nodeValue = 'react updated again: shit'; }, 1500);
+  </script>
+</body>
+</html>

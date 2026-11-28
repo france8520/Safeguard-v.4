@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Safeguard content harness</title>
+  <link rel="stylesheet" href="/extension/content/content.css">
+  <style>
+    body { font: 16px/1.6 system-ui, "Leelawadee UI", sans-serif; max-width: 760px; margin: 24px auto; padding: 0 16px; }
+    section { border: 1px solid #ddd; border-radius: 8px; padding: 8px 14px; margin: 10px 0; }
+    h2 { font-size: 13px; color: #777; margin: 0; text-transform: uppercase; }
+  </style>
+  <script src="chrome-shim.js"></script>
+  <!-- Same files, same order as manifest.json content_scripts -->
+  <script src="/extension/shared/settings.js"></script>
+  <script src="/extension/wordlists/en.js"></script>
+  <script src="/extension/wordlists/th.js"></script>
+  <script src="/extension/content/matcher.js"></script>
+  <script src="/extension/content/content.js"></script>
+</head>
+<body>
+  <section><h2>English</h2>
+    <p id="en1">What the fuck is this shit? You absolute motherfucker.</p>
+    <p id="en2">The class assessment was a pass. Scunthorpe is in England. Shiitake from Matsushita.</p>
+    <p id="en3">Leet: sh1t, $hit, a55hole, fuuuuck. Mild: damn, what the hell.</p>
+  </section>
+  <section><h2>Thai</h2>
+    <p id="th1">ไอ้สัสเอ้ย มึงทำอะไรวะ แม่งเอ้ย เหี้ยๆ</p>
+    <p id="th2">สัดส่วนของประชากร หีบสมบัติ ผู้เชี่ยวชาญ แกงกะหรี่ ควายกินหญ้า</p>
+  </section>
+  <section><h2>Inline markup</h2>
+    <p id="mk">Some <b>fucking</b> bold and <a href="#">shit link</a>.</p>
+  </section>
+  <section><h2>Editable (must stay untouched)</h2>
+    <textarea id="ta">fuck in a textarea</textarea>
+    <div id="ce" contenteditable="true">fuck in contenteditable</div>
+    <input id="inp" value="fuck in input">
+  </section>
+  <section><h2>Dynamic</h2>
+    <p id="dyn">waiting…</p>
+    <p id="dyn2">initial clean text</p>
+  </section>
+  <section><h2>Shadow DOM</h2>
+    <div id="host"></div>
+  </section>
+</body>
+</html>

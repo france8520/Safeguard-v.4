@@ -1,0 +1,90 @@
+.page {
+  display: grid;
+  gap: 16px;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 32px 16px 48px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.top h1 {
+  flex: 1;
+  margin: 0;
+  font-size: 24px;
+}
+.save-state {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.card, .welcome {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.welcome {
+  border-color: var(--accent);
+  background: var(--ink);
+  color: var(--bg);
+}
+.welcome h2 { color: var(--accent); }
+.welcome p { margin: 0; }
+@media (prefers-color-scheme: dark) {
+  .welcome { background: var(--surface-2); color: var(--ink); }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.row-title { font-weight: 600; }
+.hint {
+  margin: 2px 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.row .hint { margin-bottom: 0; }
+
+.field {
+  margin: 12px 0 0;
+  padding: 0;
+  border: 0;
+}
+.field legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: 600;
+}
+
+.checks { display: flex; flex-wrap: wrap; gap: 20px; }
+.check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--ink); }
+
+textarea {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.5 ui-monospace, "Cascadia Mono", Consolas, var(--font);
+  resize: vertical;
+}
+
+.about p { margin: 0 0 8px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 13px; }
